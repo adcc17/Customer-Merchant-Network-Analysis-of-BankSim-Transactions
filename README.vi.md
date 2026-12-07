@@ -89,7 +89,7 @@ Cần:
 Script dashboard dùng font Segoe UI của Windows. Trên hệ điều hành khác, đặt biến `BANKSIM_FONT_DIR` trỏ tới thư mục chứa `segoeui.ttf`, `seguisb.ttf`, `segoeuib.ttf`, `segoeuii.ttf`.
 
 ```bash
-git clone <repo này>
+git clone [<repo này>](https://github.com/adcc17/Customer-Merchant-Network-Analysis-of-BankSim-Transactions)
 cd <thư mục repo>
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
