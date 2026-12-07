@@ -1,0 +1,6 @@
+﻿cluster,cluster_order,n_merchants,n_categories,tx,fraud,pooled_fraud_rate,median_fraud_rate,median_tx,median_avg_amount,top_categories
+Low,1,17,9,558180,158,0.00028306281127951557,0.0,1399.0,91.26781818181817,"Home (3), Tech (3), Contents (2)"
+Mild,2,9,6,20824,1192,0.05724164425662697,0.02736318407960199,1173.0,63.075242537313436,"Wellness & Beauty (3), Sports & Toys (2), Bars & Restaurants (1)"
+High-A,3,9,6,6735,2224,0.3302152932442465,0.17391304347826086,900.0,120.74046728971962,"Health (2), Hotel Services (2), Sports & Toys (2)"
+High-B,4,9,7,8026,2836,0.35335160727635184,0.3712121212121212,341.0,244.6944754846066,"Sports & Toys (2), Wellness & Beauty (2), Health (1)"
+Not in backbone,9,6,3,878,790,0.8997722095671982,0.8422564102564103,134.5,377.0328907692308,"Hotel Services (2), Leisure (2), Travel (2)"

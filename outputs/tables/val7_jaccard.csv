@@ -1,0 +1,24 @@
+﻿item,value
+n_merchants,44
+n_edges,205
+n_communities,3
+Q,0.48953493155226685
+ARI_vs_main,0.733640043775301
+clean_n,16
+clean_fraud,1
+clean_n_low,16
+clean_is_min_share,True
+others_n,28
+others_fraud,24
+fraud_share_in_network,0.8902777777777777
+communities,Low 1/16; Mild 6/10; High-A 18/18
+rq2_jaccard_median_without,1.458225914455941
+rq2_jaccard_median_with,1.5539465731584254
+rq2_jaccard_rho_partial_legit_tx,0.0786406846897146
+rq2_jaccard_p,0.616185821435828
+rq2_jaccard_significant,0
+rq2_nlp_median_without,216.49356380513703
+rq2_nlp_median_with,293.0367733721809
+rq2_nlp_rho_partial_legit_tx,0.2253433664881408
+rq2_nlp_p,0.1462529975031556
+rq2_nlp_significant,0

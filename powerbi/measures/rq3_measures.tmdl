@@ -1,0 +1,25 @@
+createOrReplace
+
+	ref table rq3_cards_dash
+
+		measure 'RQ3 Big Communities' = CALCULATE ( MAX ( rq3_cards_dash[big] ), REMOVEFILTERS ( rq3_cards_dash ), rq3_cards_dash[card] = "communities" )
+
+		measure 'RQ3 Big Fraud' = CALCULATE ( MAX ( rq3_cards_dash[big] ), REMOVEFILTERS ( rq3_cards_dash ), rq3_cards_dash[card] = "fraud" )
+
+		measure 'RQ3 Big Category' = CALCULATE ( MAX ( rq3_cards_dash[big] ), REMOVEFILTERS ( rq3_cards_dash ), rq3_cards_dash[card] = "category" )
+
+		measure 'RQ3 Big Ties' = CALCULATE ( MAX ( rq3_cards_dash[big] ), REMOVEFILTERS ( rq3_cards_dash ), rq3_cards_dash[card] = "ties" )
+
+	ref table rq3_matrix_dash
+
+		measure 'RQ3 Matrix Cell Color' = SWITCH ( TRUE (), MAX ( rq3_matrix_dash[n_merchants] ) >= 3, "#344054", MAX ( rq3_matrix_dash[n_merchants] ) = 2, "#8E96A8", MAX ( rq3_matrix_dash[n_merchants] ) = 1, "#CDD2DD", "#FFFFFF" )
+
+		measure 'RQ3 Matrix Font Color' = IF ( MAX ( rq3_matrix_dash[n_merchants] ) >= 2, "#FFFFFF", "#101828" )
+
+	ref table rq3_dotplot
+
+		measure 'RQ3 Dot Color' = SWITCH ( SELECTEDVALUE ( rq3_dotplot[cluster_nonfraud] ), "Low", "#98A2B3", "Mild", "#C4B5FD", "High-A", "#8B5CF6", "High-B", "#3B0764", "Not in backbone", "#D0D5DD", "#98A2B3" )
+
+	ref table rq3_tiestrength_dash
+
+		measure 'RQ3 Tie Dot Color' = IF ( MAX ( rq3_tiestrength_dash[has_fraud] ) = 1, "#D92D20", "#98A2B3" )

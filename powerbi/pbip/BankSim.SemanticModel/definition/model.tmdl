@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["ProjectFolder", "dataset_summary", "rq1_merchant_concentration", "rq1_customer_concentration", "rq1_category_dash", "rq2_cards_dash", "rq2_who_dash", "rq2_groups_dash", "rq3_cards_dash", "rq3_dotplot", "rq3_matrix_dash", "rq3_tiestrength_dash", "val_clean_dash", "val_perm_dash"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dataset_summary
+ref table rq1_merchant_concentration
+ref table rq1_customer_concentration
+ref table rq1_category_dash
+ref table rq2_cards_dash
+ref table rq2_who_dash
+ref table rq2_groups_dash
+ref table rq3_cards_dash
+ref table rq3_dotplot
+ref table rq3_matrix_dash
+ref table rq3_tiestrength_dash
+ref table val_clean_dash
+ref table val_perm_dash

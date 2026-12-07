@@ -1,0 +1,71 @@
+table rq1_customer_concentration
+	lineageTag: 19148c95-489f-5e1a-82f9-80fc5f5f80e4
+
+	measure 'Cust Cum Fraud' = SUM ( rq1_customer_concentration[cum_fraud_share] )
+		formatString: 0.0%
+		lineageTag: bbdd74be-134f-587d-97d4-f29dc4f489b6
+
+	measure 'Cust Cum Tx' = SUM ( rq1_customer_concentration[cum_tx_share] )
+		formatString: 0.0%
+		lineageTag: 3763c231-f0d8-5672-b70c-2af5e7296977
+
+	measure 'Cust Fraud Milestone' = ```
+			VAR p = SELECTEDVALUE ( rq1_customer_concentration[point] )
+			RETURN IF ( p IN { "top_1pct", "top_5pct", "top_10pct" }, [Cust Cum Fraud] )
+			```
+		formatString: 0%
+		lineageTag: 286f15e8-40b3-577e-b143-794d69ee50d8
+
+	column n_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d3dd8f3-55fc-5deb-a47a-ed8831a18bae
+		summarizeBy: none
+		sourceColumn: n_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_customers
+		dataType: double
+		formatString: 0%
+		lineageTag: 1937eeb5-63f3-5a4f-bb75-adb5f87972f7
+		summarizeBy: none
+		sourceColumn: pct_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column cum_fraud_share
+		dataType: double
+		lineageTag: 6be53b05-bba5-52ca-8f7b-2b229bfa8485
+		summarizeBy: none
+		sourceColumn: cum_fraud_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column cum_tx_share
+		dataType: double
+		lineageTag: 99a5a934-40b5-58b3-9b7b-7253d59df7ed
+		summarizeBy: none
+		sourceColumn: cum_tx_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column point
+		dataType: string
+		lineageTag: 1edf91ef-2ef7-5d1c-aaaf-7ac6db457227
+		summarizeBy: none
+		sourceColumn: point
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rq1_customer_concentration = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "outputs\tables\rq1_customer_concentration.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"n_customers", Int64.Type}, {"pct_customers", type number}, {"cum_fraud_share", type number}, {"cum_tx_share", type number}, {"point", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

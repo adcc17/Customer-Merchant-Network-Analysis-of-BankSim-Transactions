@@ -1,0 +1,5 @@
+/// Folder of the cloned repository, ending with a backslash, e.g. C:\Users\me\banksim-fraud-network\
+expression ProjectFolder = "C:\path\to\banksim-fraud-network\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 47997917-242f-5699-bcea-8136c91b1ac0
+
+	annotation PBI_ResultType = Text

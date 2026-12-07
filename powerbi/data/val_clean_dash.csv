@@ -1,0 +1,9 @@
+﻿version,version_order,series,series_order,n_fraud,n,share,label
+Main network,1,Clean community,1,1,17,0.058823529411764705,1 of 17
+Main network,1,All other communities,2,24,27,0.8888888888888888,24 of 27
+Much looser threshold,2,Clean community,1,1,18,0.05555555555555555,1 of 18
+Much looser threshold,2,All other communities,2,29,32,0.90625,29 of 32
+Customers with no fraud only,3,Clean community,1,1,16,0.0625,1 of 16
+Customers with no fraud only,3,All other communities,2,21,25,0.84,21 of 25
+Jaccard link weight,4,Clean community,1,1,16,0.0625,1 of 16
+Jaccard link weight,4,All other communities,2,24,28,0.8571428571428571,24 of 28

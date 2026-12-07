@@ -1,0 +1,3 @@
+relationship 202ad85f-6eb6-5a43-b139-c60a64546d40
+	fromColumn: rq1_merchant_concentration.category
+	toColumn: rq1_category_dash.'Category Name'

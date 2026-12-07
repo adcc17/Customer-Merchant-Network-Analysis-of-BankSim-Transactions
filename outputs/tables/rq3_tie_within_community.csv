@@ -1,0 +1,17 @@
+﻿check,community,has_fraud,n,value,detail,n_ge,n_perm,p,seed
+median_tie_strength,Low,0,16,14.991330611801477,,,,,
+median_tie_strength,Low,1,1,15.297426261700666,,,,,
+median_tie_strength,Low,-1,17,15.08117735208545,,,,,
+median_tie_strength,Mild,0,3,9.900504952708845,,,,,
+median_tie_strength,Mild,1,6,11.999325040183837,,,,,
+median_tie_strength,Mild,-1,9,11.07486786493804,,,,,
+median_tie_strength,High-A,1,9,39.676481982741635,,,,,
+median_tie_strength,High-A,-1,9,39.676481982741635,,,,,
+median_tie_strength,High-B,1,9,27.8543023924317,,,,,
+median_tie_strength,High-B,-1,9,27.8543023924317,,,,,
+high_above_all_outside_high,High,-1,18,15.0,max outside High = 19.7731,,,,
+high_all_have_fraud,High,-1,18,18.0,,,,,
+within_community_permutation,all,-1,44,0.42456207788300665,"Spearman(tie strength, has fraud); has-fraud labels shuffled within each community",7461.0,20000.0,0.37308134593270337,0.0
+mann_whitney_within,Low,-1,17,,,,,0.823529411764706,
+mann_whitney_within,Mild,-1,9,,,,,0.9047619047619047,
+category_mixing_vs_random,all,-1,10,7.0,random mean = 9.06; n_ge counts random <= observed,892.0,20000.0,0.04464776761161942,0.0

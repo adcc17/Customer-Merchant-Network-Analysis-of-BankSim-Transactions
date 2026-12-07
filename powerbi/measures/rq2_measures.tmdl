@@ -1,0 +1,13 @@
+createOrReplace
+
+	ref table rq2_cards_dash
+
+		measure 'RQ2 Big Links' = CALCULATE ( MAX ( rq2_cards_dash[big] ), REMOVEFILTERS ( rq2_cards_dash ), rq2_cards_dash[card] = "links" )
+
+		measure 'RQ2 Big Ties' = CALCULATE ( MAX ( rq2_cards_dash[big] ), REMOVEFILTERS ( rq2_cards_dash ), rq2_cards_dash[card] = "ties" )
+
+		measure 'RQ2 Big Bridging' = CALCULATE ( MAX ( rq2_cards_dash[big] ), REMOVEFILTERS ( rq2_cards_dash ), rq2_cards_dash[card] = "bridging" )
+
+	ref table rq2_who_dash
+
+		measure 'RQ2 Who Category Color' = IF ( MAX ( rq2_who_dash[is_bridge] ) = 1, "#101828", "#344054" )

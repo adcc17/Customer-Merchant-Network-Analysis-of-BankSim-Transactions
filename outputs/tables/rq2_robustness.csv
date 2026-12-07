@@ -1,0 +1,10 @@
+﻿case,metric,y,control,n,rho,p,significant_bonferroni,dropped,note
+a_drop_largest,betweenness,has_fraud,legit_tx,43,0.20965560904249902,0.1826680470030753,False,M1823072687,drop largest merchant M1823072687
+a_drop_largest,degree,has_fraud,legit_tx,43,0.15860688815621754,0.3157458149543579,False,M1823072687,drop largest merchant M1823072687
+a_drop_largest,w_degree,has_fraud,legit_tx,43,0.4607115625802145,0.00213805103181426,True,M1823072687,drop largest merchant M1823072687
+b_drop_transportation,betweenness,has_fraud,legit_tx,42,0.23435255286698217,0.14026393416501162,False,M1823072687;M348934600,drop both transportation merchants
+b_drop_transportation,degree,has_fraud,legit_tx,42,0.17595624018510522,0.2711403986764033,False,M1823072687;M348934600,drop both transportation merchants
+b_drop_transportation,w_degree,has_fraud,legit_tx,42,0.4663364521238553,0.002117983148282505,True,M1823072687;M348934600,drop both transportation merchants
+c_drop_transportation_control_customers,betweenness,has_fraud,legit_customers,42,0.23990758732292428,0.1308359759082045,False,M1823072687;M348934600,same merchant set as (b) (only 2 transportation merchants); control changed to legit_customers
+c_drop_transportation_control_customers,degree,has_fraud,legit_customers,42,0.179922104949293,0.260312994663792,False,M1823072687;M348934600,same merchant set as (b) (only 2 transportation merchants); control changed to legit_customers
+c_drop_transportation_control_customers,w_degree,has_fraud,legit_customers,42,0.4588394414607359,0.0025499284828081935,True,M1823072687;M348934600,same merchant set as (b) (only 2 transportation merchants); control changed to legit_customers

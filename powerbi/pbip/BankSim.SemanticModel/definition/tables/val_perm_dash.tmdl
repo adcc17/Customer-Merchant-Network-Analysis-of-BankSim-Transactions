@@ -1,0 +1,61 @@
+table val_perm_dash
+	lineageTag: 89b86846-b65e-5130-afbd-d8bd64750e08
+
+	measure 'Val C Color' = IF ( MAX ( val_perm_dash[is_real] ) = 1, "#D92D20", "#98A2B3" )
+		lineageTag: 0d40e4cd-7eb0-54e1-8fde-941dfdc4485e
+
+	column gap
+		dataType: double
+		lineageTag: 918b508d-7b00-528d-b4b8-1878bf6d8ea6
+		summarizeBy: none
+		sourceColumn: gap
+
+		annotation SummarizationSetBy = Automatic
+
+	column gap_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bf7de60-b145-5d2b-8ce3-5270646beb5b
+		summarizeBy: none
+		sourceColumn: gap_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column gap_label
+		dataType: string
+		lineageTag: 7c518b45-8262-55b0-a17f-163183f5133e
+		summarizeBy: none
+		sourceColumn: gap_label
+		sortByColumn: gap_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column count
+		dataType: int64
+		formatString: 0
+		lineageTag: d262736a-b257-5faf-afc9-123b3dd46503
+		summarizeBy: none
+		sourceColumn: count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_real
+		dataType: int64
+		formatString: 0
+		lineageTag: 144588cb-839f-5512-b343-cd52ad4b33d1
+		summarizeBy: none
+		sourceColumn: is_real
+
+		annotation SummarizationSetBy = Automatic
+
+	partition val_perm_dash = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\val_perm_dash.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"gap", type number}, {"gap_order", Int64.Type}, {"gap_label", type text}, {"count", Int64.Type}, {"is_real", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

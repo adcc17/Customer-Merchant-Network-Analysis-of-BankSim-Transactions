@@ -1,0 +1,109 @@
+table dataset_summary
+	lineageTag: 6931e0cb-5780-5154-b227-a26a64d90bdd
+
+	measure 'KPI Transactions' = FORMAT ( SUM ( dataset_summary[transactions] ), "#,0", "en-US" )
+		lineageTag: 8e601fdd-37db-5fef-ae09-4e9f53ffbfc9
+
+	measure 'KPI Fraud Transactions' = FORMAT ( SUM ( dataset_summary[fraud_transactions] ), "#,0", "en-US" )
+		lineageTag: c8bca1c5-a714-5387-bc96-5142a8cbf19a
+
+	measure 'KPI Fraud Rate' = FORMAT ( SUM ( dataset_summary[fraud_rate] ), "0.00%", "en-US" )
+		lineageTag: a5ccc9f6-951e-5d4e-809e-a831c9f8cfa8
+
+	measure 'KPI Customers' = FORMAT ( SUM ( dataset_summary[customers] ), "#,0", "en-US" )
+		lineageTag: c839eab7-8e13-5c6e-8b86-72a3678e6947
+
+	measure 'KPI Merchants' = FORMAT ( SUM ( dataset_summary[merchants] ), "#,0", "en-US" )
+		lineageTag: f3977d07-337a-5765-a725-1178d3e2c834
+
+	measure 'KPI Fraud Merchants' = FORMAT ( SUM ( dataset_summary[merchants_with_fraud] ), "#,0", "en-US" )
+		lineageTag: 3360fcd7-8937-57fd-b289-f89ff7370007
+
+	measure 'Sub Transactions' = "Across " & FORMAT ( SUM ( dataset_summary[categories] ), "0", "en-US" ) & " categories"
+		lineageTag: 0df88e04-7b92-5507-8079-c0eaeaebca92
+
+	measure 'Sub Fraud Transactions' = "At " & FORMAT ( SUM ( dataset_summary[merchants_with_fraud] ), "0", "en-US" ) & " merchants"
+		lineageTag: ab210abe-253b-5257-9aa9-e35845e15960
+
+	measure 'Sub Fraud Rate' = "Of all transactions"
+		lineageTag: b74bd366-9266-54e4-9d4e-48bed309d1b5
+
+	measure 'Sub Customers' = "~" & FORMAT ( DIVIDE ( SUM ( dataset_summary[transactions] ), SUM ( dataset_summary[customers] ) ), "#,0", "en-US" ) & " transactions each"
+		lineageTag: fdb59843-4217-5880-9785-fe82e6215858
+
+	measure 'Sub Fraud Merchants' = FORMAT ( DIVIDE ( SUM ( dataset_summary[merchants_with_fraud] ), SUM ( dataset_summary[merchants] ) ), "0%", "en-US" ) & " of all merchants"
+		lineageTag: e504b6c1-4fcf-586e-8738-01c4e472f1ce
+
+	column transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: b45450fd-6dac-5993-867d-94eacbb861a2
+		summarizeBy: none
+		sourceColumn: transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dd71c48-067d-5c53-ba26-cd803964222c
+		summarizeBy: none
+		sourceColumn: fraud_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_rate
+		dataType: double
+		lineageTag: 6ede25c0-9cbe-57b6-ab44-124e39a6dec9
+		summarizeBy: none
+		sourceColumn: fraud_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 678cb98c-00eb-5f29-b128-7abd754c0600
+		summarizeBy: none
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchants
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ca7f571-721b-5d74-bbe6-91cdd0831586
+		summarizeBy: none
+		sourceColumn: merchants
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchants_with_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 8df51e9e-a1b7-5603-9cb6-6cda6a9f8e2e
+		summarizeBy: none
+		sourceColumn: merchants_with_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column categories
+		dataType: int64
+		formatString: 0
+		lineageTag: 784cbc38-1694-548d-9b03-5a174ce218ea
+		summarizeBy: none
+		sourceColumn: categories
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dataset_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "outputs\tables\dataset_summary.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"transactions", Int64.Type}, {"fraud_transactions", Int64.Type}, {"fraud_rate", type number}, {"customers", Int64.Type}, {"merchants", Int64.Type}, {"merchants_with_fraud", Int64.Type}, {"categories", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

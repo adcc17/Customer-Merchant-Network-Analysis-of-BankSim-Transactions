@@ -1,0 +1,9 @@
+createOrReplace
+
+	ref table val_clean_dash
+
+		measure 'Val B Label' = SELECTEDVALUE ( val_clean_dash[label] ) & "  (" & FORMAT ( SUM ( val_clean_dash[share] ), "0%" ) & ")"
+
+	ref table val_perm_dash
+
+		measure 'Val C Color' = IF ( MAX ( val_perm_dash[is_real] ) = 1, "#D92D20", "#98A2B3" )

@@ -1,0 +1,22 @@
+﻿test,statistic,p,note
+R2 reduced,0.34533103026946066,,"fraud_rate ~ log_tx + avg_amount_100, n = 44"
+R2 full,0.598594782928549,,+ C(cluster_nonfraud)
+Delta R2,0.2532637526590883,,extra variance explained by the communities
+F nested (parametric),7.99194279806969,0.00029785470939935513,df = 3
+Wald HC3 (cluster terms),25.198317084435764,1.4034288236303899e-05,robust HC3
+Freedman-Lane permutation,7.99194279806969,0.00029997000299970003,"10,000 permutations of reduced-model residuals, seed 0"
+Label permutation,7.99194279806969,0.00029997000299970003,"10,000 permutations of cluster labels, seed 0"
+Kruskal-Wallis raw fraud_rate,30.279847744972862,1.2050997670275402e-06,H statistic
+Kruskal-Wallis residuals,15.627926322044004,0.001351577496262851,residuals after log_tx + avg_amount_100
+ARI cluster vs category,-0.0024587629254753485,,0 = no agreement beyond chance
+NMI cluster vs category,0.2827110429361371,,0 = no shared information
+ARI cluster vs tx tertile,0.0018661068346162819,,0 = no agreement beyond chance
+NMI cluster vs tx tertile,0.059473875205817366,,0 = no shared information
+ARI cluster vs amount tertile,0.14555633310007,,0 = no agreement beyond chance
+NMI cluster vs amount tertile,0.25187987394555844,,0 = no shared information
+3-group: R2 reduced,0.34533103026946066,,"fraud_rate ~ log_tx + avg_amount_100, n = 44 (same as 4-cluster)"
+3-group: R2 full,0.5948183224253412,,+ C(group): Low / Mild / High (High-A + High-B)
+3-group: Delta R2,0.2494872921558805,,extra variance explained by the groups
+3-group: F nested (parametric),12.006964940173635,8.644638021520403e-05,df = 2
+3-group: Wald HC3 (group terms),23.03704192526812,9.944201279752273e-06,robust HC3
+3-group: Freedman-Lane permutation,12.006964940173635,9.999000099990002e-05,"10,000 permutations of reduced-model residuals, seed 0"

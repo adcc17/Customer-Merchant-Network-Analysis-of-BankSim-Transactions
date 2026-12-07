@@ -1,0 +1,5 @@
+﻿card,card_order,big,sub
+communities,1,4,"Groups of 17, 9, 9 and 9 merchants, found from shared customers (6 merchants outside the network)"
+fraud,2,Differ,Low: 1 of 17 merchants has fraud; outside Low: 24 of 27. The two High groups overlap.
+category,3,Partly,"Tech, Contents, Transportation and Food appear only in Low; 7 of the 10 categories with 2+ merchants appear in more than one community."
+ties,4,By community,15 of the 18 High merchants have stronger ties than any merchant outside High.

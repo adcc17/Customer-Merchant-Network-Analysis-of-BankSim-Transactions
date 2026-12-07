@@ -1,0 +1,85 @@
+createOrReplace
+
+	ref table dataset_summary
+
+		measure 'KPI Transactions' = FORMAT ( SUM ( dataset_summary[transactions] ), "#,0", "en-US" )
+
+		measure 'KPI Fraud Transactions' = FORMAT ( SUM ( dataset_summary[fraud_transactions] ), "#,0", "en-US" )
+
+		measure 'KPI Fraud Rate' = FORMAT ( SUM ( dataset_summary[fraud_rate] ), "0.00%", "en-US" )
+
+		measure 'KPI Customers' = FORMAT ( SUM ( dataset_summary[customers] ), "#,0", "en-US" )
+
+		measure 'KPI Merchants' = FORMAT ( SUM ( dataset_summary[merchants] ), "#,0", "en-US" )
+
+		measure 'KPI Fraud Merchants' = FORMAT ( SUM ( dataset_summary[merchants_with_fraud] ), "#,0", "en-US" )
+
+		measure 'Sub Transactions' = "Across " & FORMAT ( SUM ( dataset_summary[categories] ), "0", "en-US" ) & " categories"
+
+		measure 'Sub Fraud Transactions' = "At " & FORMAT ( SUM ( dataset_summary[merchants_with_fraud] ), "0", "en-US" ) & " merchants"
+
+		measure 'Sub Fraud Rate' = "Of all transactions"
+
+		measure 'Sub Customers' = "~" & FORMAT ( DIVIDE ( SUM ( dataset_summary[transactions] ), SUM ( dataset_summary[customers] ) ), "#,0", "en-US" ) & " transactions each"
+
+		measure 'Sub Fraud Merchants' = FORMAT ( DIVIDE ( SUM ( dataset_summary[merchants_with_fraud] ), SUM ( dataset_summary[merchants] ) ), "0%", "en-US" ) & " of all merchants"
+
+	ref table rq1_merchant_concentration
+
+		measure 'Pareto Fraud Count' = SUM ( rq1_merchant_concentration[fraud] )
+			formatString: #,0
+
+		measure 'Pareto Cum Fraud' = CALCULATE ( SUM ( rq1_merchant_concentration[cum_fraud_share] ), REMOVEFILTERS ( rq1_category_dash ) )
+			formatString: 0.0%
+
+		measure 'Pareto Cum Tx' = CALCULATE ( SUM ( rq1_merchant_concentration[cum_tx_share] ), REMOVEFILTERS ( rq1_category_dash ) )
+			formatString: 0.0%
+
+		measure 'Pareto Fraud Milestone' = ```
+				CALCULATE (
+				    VAR r = SELECTEDVALUE ( rq1_merchant_concentration[rank] )
+				    RETURN IF ( r IN { 5, 10 }, SUM ( rq1_merchant_concentration[cum_fraud_share] ) ),
+				    REMOVEFILTERS ( rq1_category_dash )
+				)
+				```
+			formatString: 0%
+
+		measure 'Pareto Bar Color' = IF ( SELECTEDVALUE ( rq1_merchant_concentration[rank] ) <= 5, "#E5484D", "#F5B5B7" )
+
+		/// MERCHANTS card subtitle: min, median and max transactions per merchant (the mean is pulled up by 2 transportation merchants)
+		measure 'Sub Merchants Range' = ```
+				CALCULATE (
+				    "min " & FORMAT ( MIN ( rq1_merchant_concentration[tx] ), "#,0", "en-US" )
+				        & " · median " & FORMAT ( MEDIAN ( rq1_merchant_concentration[tx] ), "#,0", "en-US" )
+				        & " · max " & FORMAT ( MAX ( rq1_merchant_concentration[tx] ), "#,0", "en-US" ),
+				    REMOVEFILTERS ( rq1_category_dash )
+				)
+				```
+
+	ref table rq1_category_dash
+
+		/// "Sports & Toys (6)" -> "Sports & Toys"; the one side of the relationship with rq1_merchant_concentration[category]
+		column 'Category Name' = LEFT ( rq1_category_dash[category_label], SEARCH ( " (", rq1_category_dash[category_label] ) - 1 )
+
+		measure 'Cat Share of Fraud' = SUM ( rq1_category_dash[fraud_share] )
+			formatString: 0.0%
+
+		measure 'Cat Fraud Rate' = DIVIDE ( SUM ( rq1_category_dash[fraud] ), SUM ( rq1_category_dash[tx] ) )
+			formatString: 0.0%
+
+		measure 'Cat Share of Tx' = SUM ( rq1_category_dash[tx_share] )
+			formatString: 0.00%
+
+	ref table rq1_customer_concentration
+
+		measure 'Cust Cum Fraud' = SUM ( rq1_customer_concentration[cum_fraud_share] )
+			formatString: 0.0%
+
+		measure 'Cust Cum Tx' = SUM ( rq1_customer_concentration[cum_tx_share] )
+			formatString: 0.0%
+
+		measure 'Cust Fraud Milestone' = ```
+				VAR p = SELECTEDVALUE ( rq1_customer_concentration[point] )
+				RETURN IF ( p IN { "top_1pct", "top_5pct", "top_10pct" }, [Cust Cum Fraud] )
+				```
+			formatString: 0%

@@ -1,0 +1,4 @@
+﻿metric,y,control,n,rho,p_t,p_perm,n_perm,seed,method
+betweenness,has_fraud,legit_tx,44,0.2324877748870467,0.13355141704851956,0.12808719128087193,10000,0,permute residuals of has_fraud ranks after regressing on legit_tx ranks; two-sided; (k+1)/(N+1); new rng per metric
+degree,has_fraud,legit_tx,44,0.15088070407478732,0.33415412474812517,0.3321667833216678,10000,0,permute residuals of has_fraud ranks after regressing on legit_tx ranks; two-sided; (k+1)/(N+1); new rng per metric
+w_degree,has_fraud,legit_tx,44,0.458423990214104,0.0019912104938863764,0.0025997400259974,10000,0,permute residuals of has_fraud ranks after regressing on legit_tx ranks; two-sided; (k+1)/(N+1); new rng per metric

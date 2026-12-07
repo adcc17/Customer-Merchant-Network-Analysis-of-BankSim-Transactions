@@ -1,0 +1,13 @@
+﻿metric,full_backbone,nonfraud_backbone
+transactions,594643.0,587443.0
+nodes,49.0,44.0
+edges,344.0,205.0
+density_50,0.2808163265306122,0.1673469387755102
+communities,3.0,4.0
+modularity_Q,0.3025612077538416,0.5145921977809124
+ARI_vs_category,0.03330734262133494,-0.0024587629254753485
+edges_only_in_this_backbone,143.0,4.0
+edges_shared,201.0,201.0
+edge_set_jaccard,0.5775862068965517,0.5775862068965517
+cluster_ARI_common_merchants,0.736575286138856,0.736575286138856
+common_merchants,44.0,44.0

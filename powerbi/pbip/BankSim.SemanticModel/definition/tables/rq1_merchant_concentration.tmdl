@@ -1,0 +1,136 @@
+table rq1_merchant_concentration
+	lineageTag: 43b45ae6-4805-5e0e-9d9b-093bc2640fc7
+
+	measure 'Pareto Fraud Count' = SUM ( rq1_merchant_concentration[fraud] )
+		formatString: #,0
+		lineageTag: 3cf65456-6732-5e8b-a4a4-7fa4cf9137b5
+
+	measure 'Pareto Cum Fraud' = CALCULATE ( SUM ( rq1_merchant_concentration[cum_fraud_share] ), REMOVEFILTERS ( rq1_category_dash ) )
+		formatString: 0.0%
+		lineageTag: 364f59c8-2051-516e-83d9-6c8ada52c1e7
+
+	measure 'Pareto Cum Tx' = CALCULATE ( SUM ( rq1_merchant_concentration[cum_tx_share] ), REMOVEFILTERS ( rq1_category_dash ) )
+		formatString: 0.0%
+		lineageTag: 8bffc04b-b143-5395-83a3-6b6c4232ce44
+
+	measure 'Pareto Fraud Milestone' = ```
+			CALCULATE (
+			    VAR r = SELECTEDVALUE ( rq1_merchant_concentration[rank] )
+			    RETURN IF ( r IN { 5, 10 }, SUM ( rq1_merchant_concentration[cum_fraud_share] ) ),
+			    REMOVEFILTERS ( rq1_category_dash )
+			)
+			```
+		formatString: 0%
+		lineageTag: 539c9b15-47bd-5aba-bdcc-5a48377b9451
+
+	measure 'Pareto Bar Color' = IF ( SELECTEDVALUE ( rq1_merchant_concentration[rank] ) <= 5, "#E5484D", "#F5B5B7" )
+		lineageTag: 04717a59-462f-5ec4-b5ea-0867c10a990c
+
+	/// MERCHANTS card subtitle: min, median and max transactions per merchant (the mean is pulled up by 2 transportation merchants)
+	measure 'Sub Merchants Range' = ```
+			CALCULATE (
+			    "min " & FORMAT ( MIN ( rq1_merchant_concentration[tx] ), "#,0", "en-US" )
+			        & " · median " & FORMAT ( MEDIAN ( rq1_merchant_concentration[tx] ), "#,0", "en-US" )
+			        & " · max " & FORMAT ( MAX ( rq1_merchant_concentration[tx] ), "#,0", "en-US" ),
+			    REMOVEFILTERS ( rq1_category_dash )
+			)
+			```
+		lineageTag: dcd0d8d7-06f3-584e-b84f-d9853ef4d868
+
+	column merchant
+		dataType: string
+		lineageTag: 329a1b70-8383-5d78-8110-2fc335633fc3
+		summarizeBy: none
+		sourceColumn: merchant
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: a40c262b-ad98-5fcf-ae90-06007e6af0d5
+		summarizeBy: none
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: d08db51a-dd14-518d-8337-0bf4f9932b27
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx
+		dataType: int64
+		formatString: #,0
+		lineageTag: b8b36e77-8fc9-505c-a8b0-99963102e628
+		summarizeBy: none
+		sourceColumn: tx
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b6e1769-dd3c-5022-a854-f4ce2aa2bb5d
+		summarizeBy: none
+		sourceColumn: fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 372001a2-9620-5385-ad5c-970566418ec4
+		summarizeBy: none
+		sourceColumn: fraud_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_share
+		dataType: double
+		lineageTag: cb130c91-ed8a-5fd1-9eaa-7594a4a69977
+		summarizeBy: none
+		sourceColumn: fraud_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_share
+		dataType: double
+		lineageTag: 4c40c6db-4b80-5ef5-8759-4a935bbd16ae
+		summarizeBy: none
+		sourceColumn: tx_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column cum_fraud_share
+		dataType: double
+		lineageTag: 461b553b-e95e-570d-8fef-7697534992e0
+		summarizeBy: none
+		sourceColumn: cum_fraud_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column cum_tx_share
+		dataType: double
+		lineageTag: 68a969ee-bd03-5a3b-a431-b448e8d7db04
+		summarizeBy: none
+		sourceColumn: cum_tx_share
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rq1_merchant_concentration = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "outputs\tables\rq1_merchant_concentration.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"merchant", type text}, {"rank", Int64.Type}, {"category", type text}, {"tx", Int64.Type}, {"fraud", Int64.Type}, {"fraud_rate", type number}, {"fraud_share", type number}, {"tx_share", type number}, {"cum_fraud_share", type number}, {"cum_tx_share", type number}}, "en-US"),
+				    CategoryNames = [es_sportsandtoys = "Sports & Toys", es_health = "Health", es_wellnessandbeauty = "Wellness & Beauty", es_travel = "Travel", es_hotelservices = "Hotel Services", es_leisure = "Leisure", es_home = "Home", es_hyper = "Hyper", es_otherservices = "Other Services", es_tech = "Tech", es_barsandrestaurants = "Bars & Restaurants", es_fashion = "Fashion", es_transportation = "Transportation", es_food = "Food", es_contents = "Contents"],
+				    #"Category names" = Table.TransformColumns(#"Changed Type", {{"category", each Record.FieldOrDefault(CategoryNames, _, _), type text}})
+				in
+				    #"Category names"
+
+	annotation PBI_ResultType = Table

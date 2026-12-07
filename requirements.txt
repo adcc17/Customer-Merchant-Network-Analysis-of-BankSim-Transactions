@@ -1,0 +1,12 @@
+# Versions used to produce the committed outputs (Python 3.14.2, Windows 11).
+# Other recent versions should run, but Louvain and spring_layout results can differ between networkx versions.
+pandas==2.3.3
+numpy==2.4.1
+networkx==3.6.1
+scipy==1.17.0
+statsmodels==0.14.6
+scikit-learn==1.8.0
+matplotlib==3.10.8
+pillow==13.0.0
+nbconvert==7.16.6
+ipykernel==7.1.0

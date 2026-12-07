@@ -1,0 +1,29 @@
+﻿cluster,cluster_order,cluster_label,category,category_order,category_label,n_merchants
+Low,1,Low (17),Tech,1,Tech (3),3
+Low,1,Low (17),Contents,2,Contents (2),2
+Low,1,Low (17),Transportation,3,Transportation (2),2
+Low,1,Low (17),Food,4,Food (1),1
+Low,1,Low (17),Fashion,5,Fashion (3),2
+High-A,3,High-A (9),Fashion,5,Fashion (3),1
+Low,1,Low (17),Health,6,Health (5),2
+High-A,3,High-A (9),Health,6,Health (5),2
+High-B,4,High-B (9),Health,6,Health (5),1
+Low,1,Low (17),Home,7,Home (5),3
+High-A,3,High-A (9),Home,7,Home (5),1
+High-B,4,High-B (9),Home,7,Home (5),1
+Low,1,Low (17),Wellness & Beauty,8,Wellness & Beauty (7),1
+Mild,2,Mild (9),Wellness & Beauty,8,Wellness & Beauty (7),3
+High-A,3,High-A (9),Wellness & Beauty,8,Wellness & Beauty (7),1
+High-B,4,High-B (9),Wellness & Beauty,8,Wellness & Beauty (7),2
+Low,1,Low (17),Hotel Services,9,Hotel Services (5),1
+Mild,2,Mild (9),Hotel Services,9,Hotel Services (5),1
+High-A,3,High-A (9),Hotel Services,9,Hotel Services (5),2
+High-B,4,High-B (9),Hotel Services,9,Hotel Services (5),1
+Mild,2,Mild (9),Bars & Restaurants,10,Bars & Restaurants (1),1
+Mild,2,Mild (9),Hyper,11,Hyper (1),1
+Mild,2,Mild (9),Travel,12,Travel (2),1
+High-B,4,High-B (9),Travel,12,Travel (2),1
+Mild,2,Mild (9),Sports & Toys,13,Sports & Toys (6),2
+High-A,3,High-A (9),Sports & Toys,13,Sports & Toys (6),2
+High-B,4,High-B (9),Sports & Toys,13,Sports & Toys (6),2
+High-B,4,High-B (9),Other Services,14,Other Services (1),1

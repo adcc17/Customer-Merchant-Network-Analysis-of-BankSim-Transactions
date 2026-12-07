@@ -1,0 +1,32 @@
+﻿cluster,cluster_order,category,n_merchants,tx,fraud
+Low,1,Home,3,1322,0
+Low,1,Tech,3,2370,158
+Low,1,Contents,2,885,0
+Low,1,Fashion,2,5505,0
+Low,1,Health,2,10809,0
+Low,1,Transportation,2,505119,0
+Low,1,Food,1,26254,0
+Low,1,Hotel Services,1,573,0
+Low,1,Wellness & Beauty,1,5343,0
+Mild,2,Wellness & Beauty,3,6021,150
+Mild,2,Sports & Toys,2,1354,124
+Mild,2,Bars & Restaurants,1,6373,120
+Mild,2,Hotel Services,1,370,0
+Mild,2,Hyper,1,6098,280
+Mild,2,Travel,1,608,518
+High-A,3,Health,2,1816,62
+High-A,3,Hotel Services,2,229,102
+High-A,3,Sports & Toys,2,1838,1484
+High-A,3,Fashion,1,949,116
+High-A,3,Home,1,323,102
+High-A,3,Wellness & Beauty,1,1580,358
+High-B,4,Sports & Toys,2,810,374
+High-B,4,Wellness & Beauty,2,2142,210
+High-B,4,Health,1,3508,1634
+High-B,4,Home,1,341,200
+High-B,4,Hotel Services,1,244,166
+High-B,4,Other Services,1,912,228
+High-B,4,Travel,1,69,24
+Not in backbone,9,Hotel Services,2,328,280
+Not in backbone,9,Leisure,2,499,474
+Not in backbone,9,Travel,2,51,36

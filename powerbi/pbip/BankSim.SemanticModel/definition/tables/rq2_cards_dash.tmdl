@@ -1,0 +1,56 @@
+table rq2_cards_dash
+	lineageTag: 9144aec4-10ce-52f5-acb2-7ae91bdaa4ce
+
+	measure 'RQ2 Big Links' = CALCULATE ( MAX ( rq2_cards_dash[big] ), REMOVEFILTERS ( rq2_cards_dash ), rq2_cards_dash[card] = "links" )
+		lineageTag: d5e3fa05-8037-51d5-88db-af1771b86b16
+
+	measure 'RQ2 Big Ties' = CALCULATE ( MAX ( rq2_cards_dash[big] ), REMOVEFILTERS ( rq2_cards_dash ), rq2_cards_dash[card] = "ties" )
+		lineageTag: 53d12d16-de96-5600-be44-b4b4cc5bd254
+
+	measure 'RQ2 Big Bridging' = CALCULATE ( MAX ( rq2_cards_dash[big] ), REMOVEFILTERS ( rq2_cards_dash ), rq2_cards_dash[card] = "bridging" )
+		lineageTag: fd5457c1-fdec-5461-b53f-266cd1882b81
+
+	column card
+		dataType: string
+		lineageTag: 446b6573-85db-5fb3-9d74-8133d62b355f
+		summarizeBy: none
+		sourceColumn: card
+
+		annotation SummarizationSetBy = Automatic
+
+	column card_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 1db8d4d7-6014-5ee5-8a4a-f2bd2601e2b5
+		summarizeBy: none
+		sourceColumn: card_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column big
+		dataType: string
+		lineageTag: d5829ee6-65ea-55a5-9180-8b9a89abc5f5
+		summarizeBy: none
+		sourceColumn: big
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub
+		dataType: string
+		lineageTag: 6da05feb-d608-58d6-834d-524422f45e39
+		summarizeBy: none
+		sourceColumn: sub
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rq2_cards_dash = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\rq2_cards_dash.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"card", type text}, {"card_order", Int64.Type}, {"big", type text}, {"sub", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

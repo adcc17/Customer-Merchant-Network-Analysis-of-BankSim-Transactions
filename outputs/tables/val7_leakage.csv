@@ -1,0 +1,35 @@
+﻿item,value
+n_merchants,41
+n_edges,129
+n_communities,5
+Q,0.4945686039280604
+ARI_vs_main,0.8439854003261629
+clean_n,16
+clean_fraud,1
+clean_n_low,16
+clean_is_min_share,True
+others_n,25
+others_fraud,21
+fraud_share_in_network,0.7808333333333334
+n_customers_clean,2629
+n_customers_with_fraud,1483
+tie_lift_median_without,7.931719987876587
+tie_lift_median_with,27.036942078631355
+tie_lift_rho,0.6631159770510544
+tie_lift_p,3.121326136372547e-06
+tie_jaccard_median_without,1.1345958363085689
+tie_jaccard_median_with,1.3911932695488698
+tie_jaccard_rho,0.3866778022686102
+tie_jaccard_p,0.013711538002115845
+tie_nlp_median_without,81.34494272564933
+tie_nlp_median_with,140.89130766129188
+tie_nlp_rho,0.38316121553297405
+tie_nlp_p,0.01466996608236394
+degree_median_without,6.0
+degree_median_with,7.0
+degree_rho,0.44738170610803085
+degree_p,0.0037984163362402594
+n_dropped,3
+n_dropped_high_fraud,3
+dropped,"M857378720 (High-A, 75%); M17379832 (High-B, 63%); M732195782 (Mild, 85%)"
+communities,Low 1/16; Mild 5/9; High-A 5/5; High-B 9/9; High-A 2/2

@@ -1,0 +1,4 @@
+﻿card,card_order,big,sub
+links,1,No evidence,"Merchants with and without fraud have the same median number of links: with fraud 9, without 9"
+ties,2,Hint only,"Merchants with fraud have stronger ties (median with fraud 25.2, without 14.7), but only when ties are measured with lift."
+bridging,3,No evidence,"3 bridges: 0%, 1.9% and 22.7% fraud, no common pattern"

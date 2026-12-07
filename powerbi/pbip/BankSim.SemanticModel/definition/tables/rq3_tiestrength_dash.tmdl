@@ -1,0 +1,94 @@
+table rq3_tiestrength_dash
+	lineageTag: 72023e49-2c77-5db5-a9d7-5b2a56667891
+
+	measure 'RQ3 Tie Dot Color' = IF ( MAX ( rq3_tiestrength_dash[has_fraud] ) = 1, "#D92D20", "#98A2B3" )
+		lineageTag: 4a3f3929-b7be-5c7c-8c0a-79b2e430fa45
+
+	column merchant
+		dataType: string
+		lineageTag: 42341ef0-9eff-502b-8f7a-f7456a4b38d4
+		summarizeBy: none
+		sourceColumn: merchant
+
+		annotation SummarizationSetBy = Automatic
+
+	column community
+		dataType: string
+		lineageTag: cb97d70e-25fc-5915-ba92-78c016e7e2e3
+		summarizeBy: none
+		sourceColumn: community
+		sortByColumn: community_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column community_order
+		dataType: int64
+		formatString: 0
+		lineageTag: b6481666-1f1e-535d-8d72-2eadb8b88bba
+		summarizeBy: none
+		sourceColumn: community_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ba45f87-fb63-59d3-8753-074c9613afae
+		summarizeBy: none
+		sourceColumn: has_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column group
+		dataType: string
+		lineageTag: c79658b8-020a-5c4d-8a7c-6d51312bd89c
+		summarizeBy: none
+		sourceColumn: group
+
+		annotation SummarizationSetBy = Automatic
+
+	column w_degree
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2b62d12c-09bc-5b14-ad83-df92f25a64ea
+		summarizeBy: none
+		sourceColumn: w_degree
+
+		annotation SummarizationSetBy = Automatic
+
+	column x
+		dataType: double
+		lineageTag: 8452d8b9-3d9a-58da-872d-66b4fb876d2a
+		summarizeBy: none
+		sourceColumn: x
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 3dbda035-e71f-5586-85f3-10e048917349
+		summarizeBy: none
+		sourceColumn: fraud_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_label
+		dataType: string
+		lineageTag: 114347e3-676c-5c30-8d32-135aa2ebcc0d
+		summarizeBy: none
+		sourceColumn: category_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rq3_tiestrength_dash = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\rq3_tiestrength_dash.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"merchant", type text}, {"community", type text}, {"community_order", Int64.Type}, {"has_fraud", Int64.Type}, {"group", type text}, {"w_degree", type number}, {"x", type number}, {"fraud_rate", type number}, {"category_label", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

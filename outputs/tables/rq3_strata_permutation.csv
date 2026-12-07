@@ -1,0 +1,7 @@
+﻿strata,n_strata,statistic,observed,n_ge,n_perm,p,seed
+category,14,Kruskal-Wallis fraud rate,30.27984774497283,0,20000,4.999750012499375e-05,0
+category,14,chi2 has fraud,32.012383900928796,2,20000,0.00014999250037498125,0
+category,14,share with fraud: outside Low minus Low,0.8300653594771241,7,20000,0.00039998000099995,0
+legit_tx tertile,3,Kruskal-Wallis fraud rate,30.27984774497283,0,20000,4.999750012499375e-05,0
+legit_tx tertile,3,chi2 has fraud,32.012383900928796,0,20000,4.999750012499375e-05,0
+legit_tx tertile,3,share with fraud: outside Low minus Low,0.8300653594771241,0,20000,4.999750012499375e-05,0

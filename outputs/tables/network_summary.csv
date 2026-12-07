@@ -1,0 +1,4 @@
+﻿network,nodes,edges,density_50,density_own,avg_clustering
+raw network,50,1178,0.9616,0.9616,0.9788
+full backbone,49,344,0.2808,0.2925,0.845
+non-fraud backbone,44,205,0.1673,0.2167,0.7889
