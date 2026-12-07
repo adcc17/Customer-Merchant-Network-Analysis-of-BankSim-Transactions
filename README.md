@@ -70,7 +70,7 @@ The notebook's table of contents (first cell) lists which part writes which file
 Requirements: Python 3.14 (3.11+ should work), about 5 minutes, and an internet connection for the data download. The dashboard asset scripts use the Segoe UI fonts of Windows; on another system set `BANKSIM_FONT_DIR` to a folder containing `segoeui.ttf`, `seguisb.ttf`, `segoeuib.ttf` and `segoeuii.ttf`.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/adcc17/Customer-Merchant-Network-Analysis-of-BankSim-Transactions
 cd <repository folder>
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
